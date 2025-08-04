@@ -1,0 +1,2 @@
+# This file ensures the predict directory is tracked in git
+# Prediction result images are ignored but the directory structure is preserved

@@ -1,0 +1,2 @@
+# This file ensures the roi directory is tracked in git
+# ROI images are ignored but the directory structure is preserved

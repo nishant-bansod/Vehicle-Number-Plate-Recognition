@@ -1,0 +1,25 @@
+# Minimal requirements for ANPR system
+# Web Framework
+Flask==2.3.3
+Werkzeug==2.3.6
+
+# Computer Vision & Image Processing
+opencv-python==4.8.0.74
+numpy==1.24.3
+Pillow==9.5.0
+
+# OCR
+pytesseract==0.3.10
+
+# Data Science (minimal)
+matplotlib==3.7.2
+scikit-image==0.21.0
+
+# Optional: For character segmentation improvements
+# scikit-learn==1.4.1
+
+# Note: Make sure to install system dependencies:
+# - Tesseract OCR: https://github.com/tesseract-ocr/tesseract
+# - For Windows: Download from UB Mannheim
+# - For Ubuntu: sudo apt install tesseract-ocr
+# - For macOS: brew install tesseract

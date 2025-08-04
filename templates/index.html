@@ -1,0 +1,69 @@
+{% extends 'layout.html' %} {% block body %}
+<div class="container">
+  <br /><br />
+  
+  <!-- Flash Messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert {% if category == 'error' %}alert-danger{% elif category == 'warning' %}alert-warning{% else %}alert-info{% endif %} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+  
+  <form action="#" method="POST" enctype="multipart/form-data">
+    <div class="input-group">
+      <input type="file" class="form-control" name="image_name" accept=".png,.jpg,.jpeg,.gif,.bmp,.tiff" required />
+      <input type="submit" value="Upload & Analyze" class="btn btn-outline-primary" />
+    </div>
+    <small class="form-text text-muted">
+      Accepted formats: PNG, JPG, JPEG, GIF, BMP, TIFF (Max size: 16MB)
+    </small>
+  </form>
+</div>
+
+{% if upload %}
+<div class="container">
+  <br /><br />
+  <table>
+    <tr>
+      <td>
+        <img
+          class="rounded float-left img-fluid"
+          src="/static/upload/{{ upload_image }}"
+          alt=""
+        />
+      </td>
+      <td>
+        <img
+          class="rounded float-right img-fluid"
+          src="/static/predict/{{ upload_image }}"
+          alt=""
+        />
+      </td>
+    </tr>
+  </table>
+  <br />
+  <table style="border: solid black; width: 100%">
+    {% for lic in text %}
+    <tr style="border: solid black">
+      <td style="background-color: greenyellow">
+        <p class="display-8">Vehicle Number: {{ lic }}</p>
+      </td>
+    </tr>
+    {% endfor %}
+
+    <tr style="border: solid black">
+      <td>
+        <p class="display-8">{{rol}}</p>
+       
+      </td>
+    </tr>
+  </table>
+</div>
+
+{% endif %} {% endblock %}
+

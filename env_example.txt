@@ -1,0 +1,22 @@
+# Environment Configuration Template
+# Copy this file to .env and configure for your environment
+
+# Flask Configuration
+FLASK_ENV=development
+FLASK_DEBUG=True
+SECRET_KEY=dev-secret-key-change-in-production
+
+# Application Settings
+LOG_LEVEL=INFO
+
+# File Upload Settings (defined in config.py, override if needed)
+# MAX_FILE_SIZE=16777216  # 16MB in bytes
+
+# Tesseract Configuration (if not in PATH)
+# TESSERACT_CMD=/usr/bin/tesseract
+
+# Production Settings (uncomment for production)
+# FLASK_ENV=production
+# FLASK_DEBUG=False
+# SECRET_KEY=your-production-secret-key-here
+# LOG_LEVEL=WARNING
